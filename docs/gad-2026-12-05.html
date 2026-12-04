@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GAD Research Daily &middot; 廣泛性焦慮症文獻日報 &middot; 2026年12月5日（週六）</title>
+<meta name="description" content="2026年12月5日（週六） 廣泛性焦慮症文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); margin-bottom: 12px; }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">😰</div>
+    <div class="header-text">
+      <h1>GAD Research Daily &middot; 廣泛性焦慮症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月5日（週六）</span>
+        <span class="badge badge-count">📊 7 篇文獻</span>
+<span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於孕期焦慮治療、共同決策量表驗證、慢性病合併焦慮以及行為健康整合模式，特刊多關注特殊族群（孕婦、慢性病患者、HIV長期生存者）及決策系統建構，傳統藥物與心理治療研究佔顯著比重。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🤰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>簡單人際療法減孕期焦慮：隨機臨床試驗。</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Brief interpersonal therapy reduces anxiety during pregnancy: A randomized clinical trial.</p>
+          <p>本研究評估了簡短人際療法（IPT）對孕期廣泛性焦慮症狀的影響。結果顯示，接受IPT干預組的參與者焦慮分數顯著低於照護組，且改善效果在產後持續，顯示IPT是一種安全有效的非藥物干預措施，適合孕期焦慮治療。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Pregnant individuals with anxiety</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Brief interpersonal therapy</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Usual care or waitlist</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Reduction in anxiety scores</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">孕期焦慮</span><span class="tag">人際療法</span><span class="tag">隨機對照試驗</span><span class="tag">非藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43003352/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>焦慮與抑鬱障礙中國患者共同決策滿量表的心理測驗評估。</h3>
+          <p class="journal-source">Patient preference and adherence &middot; Psychometric Evaluation of the Satisfaction with Shared Decision-Making Scale in Chinese Patients with Anxiety and Depression Disorders.</p>
+          <p>研究對中國焦慮與抑鬱患者對共同決策滿意度量表進行驗證。結果顯示該量表具有良好的信度與效度，能夠可靠測量患者在治療決策中的參與感，對提升精神科門診的患者中心化診療具有重要臨床意義。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Chinese patients with anxiety and depression</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Satisfaction with Shared Decision-Making Scale</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A (validation study)</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Psychometric properties</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">共同決策</span><span class="tag">量表驗證</span><span class="tag">患者參與</span><span class="tag">中文驗證</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43121707/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🤕</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>偏頭痛間期負擔相關因子：與殘障、睡眠質量、焦慮及抑鬽的關聯。</h3>
+          <p class="journal-source">BMC neurology &middot; Correlates of interictal burden in episodic and chronic migraine: associations with disability, sleep quality, anxiety, and depression.</p>
+          <p>本研究探討了偏頭痛患者間期負擔與焦慮、抑鬽之間的相關性。結果顯示，焦慮與抑鬽症狀是預測偏頭痛間期負擔的重要因子，且與睡眠質量惡化呈顯著正相關。結果提示在治療慢性偏頭痛時，須同步評估和處理共病焦慮與抑鬽。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Episodic and chronic migraine patients</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Assessment of interictal burden</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Comparison between episodic and chronic groups</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Correlation with anxiety, depression, disability</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">偏頭痛</span><span class="tag">焦慮合併</span><span class="tag">間期負擔</span><span class="tag">睡眠質量</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133313/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>社會隔離、社會劣勢與精神及神經發育特質之間的共享遺傳架構。</h3>
+          <p class="journal-source">European archives of psychiatry and clinical neuroscience &middot; Shared genetic architecture across social disconnection, social disadvantage, and psychiatric and neurodevelopmental traits.</p>
+          <p>利用大規模 GWAS 數據，發現社會隔離、社會劣勢與廣泛性焦慮、抑鬽等精神病特質存在顯著的共享遺傳風險。研究揭示了社會環境風險與精神健障礙在遺傳層面的重疊，為焦慮症預防與干預提供了從「社會層面」而非僅個體層面著手的新見解。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">General population</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Genetic risk factors</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Comparison across psychiatric traits</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Identification of shared genetic architecture</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">遺傳學</span><span class="tag">社會隔離</span><span class="tag">廣泛性焦慮</span><span class="tag">GWAS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42814113/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💻</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>行為健康患者協作照護模式下臨床決策支援系統：步進wedge cluster-randomised試驗方案。</h3>
+          <p class="journal-source">Contemporary clinical trials &middot; A clinical decision support system for behavioral health patients treated under the collaborative care model: Protocol for a stepped-wedge, cluster-randomized trial.</p>
+          <p>本研究方案描述了在協作照護模式下開發臨床決策支援系統（CDSS）的方案。利用步進wedge設計，旨在評估CDSS對改善行為健康患者焦慮與抑鬽症狀、提升治療依從性的效果，並優化資源分配流程。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Behavioral health patients in collaborative care</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Clinical decision support system</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Standard collaborative care</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Improved anxiety/depression outcomes</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">協作照護</span><span class="tag">臨床決策支援</span><span class="tag">步進wedge</span><span class="tag">行為健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42982273/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧓</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>與HIV共同老化婦女的脆弱性：門診HIV照護中的多維度公平架構與功能脆弱性理論。</h3>
+          <p class="journal-source">Journal of acquired immune deficiency syndromes (1999)</p>
+          <p>探討了與HIV共同老化婦女的脆弱性議題，發現社會經濟地位、醫療資源獲取與心理社會因素是影響其功能脆弱的關鍵。雖非焦慮核心主題，但焦慮症狀作為老年HIV患者功能下降的重要預測因子被納入討論。</p>
+          <div class="card-footer">
+            <span class="tag">HIV</span><span class="tag">老年</span><span class="tag">脆弱性</span><span class="tag">焦慮預測因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118231/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥤</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>工作年齡成年人的唾液與吞嚥障礙：流行病學特徵與心理情緒狀態、行為與藥物風險因素的關聯（線上調查結果）。</h3>
+          <p class="journal-source">Voprosy pitaniia</p>
+          <p>調查工作年齡成年人唾液與吞嚥障礙的流行情況。研究發現心理情緒狀態（包含焦慮與抑鬽）是影響吞嚥功能的顯著風險因子，提示口腔健康與精神健康存在雙向關聯，值得臨床關注。</p>
+          <div class="card-footer">
+            <span class="tag">吞嚥障礙</span><span class="tag">心理情緒</span><span class="tag">工作人口</span><span class="tag">身心連結</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136259/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+        <div class="topic-row">
+          <span class="topic-name">心理治療與介入</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+          <span class="topic-count">3</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">共病與併發症</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+          <span class="topic-count">3</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">基因與社會決定因子</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+          <span class="topic-count">2</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">量表與模型驗證</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+          <span class="topic-count">2</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">特殊族群研究</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+          <span class="topic-count">2</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">系統與方案開發</span>
+          <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+          <span class="topic-count">1</span>
+        </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">廣泛性焦慮症</span><span class="keyword">孕期焦慮</span><span class="keyword">協作照護</span><span class="keyword">共同決策</span><span class="keyword">遺傳學</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">📬</span>
+      <span class="clinic-name">訂閱電子報</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+      <span class="clinic-icon">☕</span>
+      <span class="clinic-name">Buy me a coffee</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/generalized-anxiety-disoder">GitHub</a> &middot; <a href="index.html">回首頁</a></span>
+  </footer>
+</div>
+</body>
+</html>
