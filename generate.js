@@ -33,9 +33,8 @@ const SEARCH_QUERIES = [
 ];
 
 const FALLBACK_MODELS = [
-  "nvidia/nemotron-3-ultra-550b-a55b",
   "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "moonshotai/kimi-k2.6",
+  "nvidia/nemotron-3-ultra-550b-a55b",
 ];
 
 function fetchUrl(url) {
@@ -114,60 +113,52 @@ async function fetchPubMedDetails(ids) {
 
 // Send one request at a time. Transport errors, HTTP failures and malformed
 // responses reject, so the caller can retry or switch models reliably.
-function requestNvidia(model, messages) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify({
-      model,
-      messages,
-      max_tokens: MAX_TOKENS,
-      temperature: 1.0,
-      top_p: 0.95,
-      stream: false,
-      ...(model.startsWith("nvidia/")
-        ? { chat_template_kwargs: { enable_thinking: false } }
-        : {}),
-    });
+async function requestNvidia(model, messages) {
+  const body = JSON.stringify({
+    model,
+    messages,
+    max_tokens: MAX_TOKENS,
+    temperature: 1.0,
+    top_p: 0.95,
+    stream: false,
+    ...(model.startsWith("nvidia/")
+      ? { chat_template_kwargs: { enable_thinking: false } }
+      : {}),
+  });
 
-    const req = https.request(NVIDIA_API_BASE, {
+  // Built-in fetch: the raw https.request kept failing with "read ETIMEDOUT"
+  // about 38 s into each call on GitHub runners.
+  let res;
+  try {
+    res = await fetch(NVIDIA_API_BASE, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${NVIDIA_API_KEY}`,
-        "Content-Length": Buffer.byteLength(body),
       },
-    }, (res) => {
-      let data = "";
-      res.setEncoding("utf8");
-      res.on("data", (chunk) => {
-        data += chunk;
-        if (data.length > 10_000_000) req.destroy(new Error("API response too large"));
-      });
-      res.on("error", reject);
-      res.on("end", () => {
-        if (res.statusCode !== 200) {
-          const error = new Error(`HTTP ${res.statusCode}: ${data.slice(0, 400)}`);
-          error.statusCode = res.statusCode;
-          return reject(error);
-        }
-        try {
-          const parsed = JSON.parse(data);
-          const content = parsed.choices?.[0]?.message?.content;
-          if (typeof content !== "string" || !content.trim()) {
-            throw new Error("API response contains no assistant message content");
-          }
-          resolve(parsed);
-        } catch (error) {
-          reject(error);
-        }
-      });
+      body,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+  } catch (error) {
+    if (error.name === "TimeoutError") {
+      throw new Error(`Request timed out after ${TIMEOUT_MS} ms`);
+    }
+    throw error;
+  }
 
-    req.setTimeout(TIMEOUT_MS, () => {
-      req.destroy(new Error(`Request timed out after ${TIMEOUT_MS} ms`));
-    });
-    req.on("error", reject);
-    req.end(body);
-  });
+  const data = await res.text();
+  if (data.length > 10_000_000) throw new Error("API response too large");
+  if (res.status !== 200) {
+    const error = new Error(`HTTP ${res.status}: ${data.slice(0, 400)}`);
+    error.statusCode = res.status;
+    throw error;
+  }
+  const parsed = JSON.parse(data);
+  const content = parsed.choices?.[0]?.message?.content;
+  if (typeof content !== "string" || !content.trim()) {
+    throw new Error("API response contains no assistant message content");
+  }
+  return parsed;
 }
 
 async function callNvidiaWithFallback(messages) {
@@ -175,8 +166,8 @@ async function callNvidiaWithFallback(messages) {
   let lastError;
 
   for (const model of FALLBACK_MODELS) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      console.log(`Trying model: ${model} (attempt ${attempt}/2)`);
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      console.log(`Trying model: ${model} (attempt ${attempt}/3)`);
       try {
         const response = await requestNvidia(model, messages);
         // Do not accept a nominally successful but empty/incomplete AI response.
@@ -201,7 +192,7 @@ async function callNvidiaWithFallback(messages) {
           error.statusCode === 408 ||
           error.statusCode === 429 ||
           error.statusCode >= 500;
-        if (!retryable || attempt === 2) break;
+        if (!retryable || attempt === 3) break;
         await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
       }
     }
